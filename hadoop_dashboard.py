@@ -1,22 +1,20 @@
 import streamlit as st
 import pandas as pd
 import plotly.express as px
-from pathlib import Path
 
 st.set_page_config(page_title="Hadoop Big Data Dashboard", layout="wide")
 st.title("🚀 Hadoop + PySpark — Big Data Dashboard")
 st.caption("5 Projects ka data HDFS se process ho kar yahan visualize ho raha hai")
 
-# File location fix for Streamlit Cloud
-base = Path(__file__).resolve().parent
-
+# Streamlit Cloud hamesha repo root se chalta hai
+# Is liye seedha file ka naam use karein
 tab1, tab2, tab3, tab4, tab5 = st.tabs([
     "📊 Ad Budget", "🧠 Sentiment", "🇵🇰 Pakistan Audience", "🎬 Scheduler", "🤖 XAI"
 ])
 
 with tab1:
     st.header("Ad Budget Optimizer — Platform Performance")
-    df = pd.read_csv(base / "spark_summary.csv")
+    df = pd.read_csv("spark_summary.csv")
     st.dataframe(df)
     fig = px.bar(df, x="platform", y=["CTR", "CVR"], barmode="group",
                  title="CTR vs CVR by Platform")
@@ -26,7 +24,7 @@ with tab1:
 
 with tab2:
     st.header("Sentiment Project — Overall Sentiment")
-    df = pd.read_csv(base / "sentiment_results_hdfs.csv")
+    df = pd.read_csv("sentiment_results_hdfs.csv")
     counts = df["sentiment"].value_counts().reset_index()
     counts.columns = ["sentiment", "count"]
     fig = px.pie(counts, names="sentiment", values="count",
@@ -36,7 +34,7 @@ with tab2:
 
 with tab3:
     st.header("Pakistan Social Audience — Clustering")
-    df = pd.read_csv(base / "pakistan_clusters_hdfs.csv")
+    df = pd.read_csv("pakistan_clusters_hdfs.csv")
     counts = df["cluster"].value_counts().reset_index()
     counts.columns = ["cluster", "count"]
     fig = px.bar(counts, x="cluster", y="count", title="Cluster Distribution")
@@ -45,10 +43,10 @@ with tab3:
 
 with tab4:
     st.header("Product Video Scheduler")
-    with open(base / "scheduler_summary_hdfs.txt", "r", encoding="utf-8") as f:
+    with open("scheduler_summary_hdfs.txt", "r", encoding="utf-8") as f:
         st.text(f.read())
 
 with tab5:
     st.header("XAI PROJECT — Dataset Summary")
-    with open(base / "xai_summary_hdfs.txt", "r", encoding="utf-8") as f:
+    with open("xai_summary_hdfs.txt", "r", encoding="utf-8") as f:
         st.text(f.read())
