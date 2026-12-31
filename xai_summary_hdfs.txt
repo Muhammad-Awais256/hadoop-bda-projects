@@ -1,0 +1,5 @@
+X_train: 8 rows, 17 cols
+X_test: 2 rows, 17 cols
+y_train: 8 rows
+y_test: 2 rows
+Columns: ['has_sweating', 'has_trembling', 'has_fruity_smelling_breath', 'has_nausea', 'has_vomiting', 'has_abdominal_pain', 'has_confusion', 'has_fatigue', 'has_frequent_urination', 'has_increased_thirst', 'has_blurred_vision', 'has_rapid_breathing', 'has_dehydration', 'has_loss_of_consciousness', 'has_headache', 'has_dizziness', 'has_palpitations']

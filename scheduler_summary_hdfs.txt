@@ -1,0 +1,8 @@
+Videos count: 1
+Schedules count: 0
+Video columns: ['id', 'file_name', 'title', 'description', 'status', 'schedule_time', 'r2_url', 'created_at']
+Schedule columns: []
+
+Videos data:
+ id                                             file_name   title description    status       schedule_time                       r2_url          created_at
+  1 1795706758067-9257200-uhd_4096_2160_25fps (1) (1).mp4 jlk;kpp        bkjk published 2026-11-26 20:28:00 https://youtu.be/42guuELr6qo 2026-11-26 15:26:18
